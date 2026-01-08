@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Keranjang - dydesign</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">
+      <span class="logo-mark">dy</span>
+      <span class="logo-text">dydesign</span>
+    </div>
+    <a href="index.html" class="btn btn-outline">Kembali</a>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container" style="max-width:600px">
+    <h2>Keranjang Pesanan</h2>
+    <p class="section-subtitle">Pastikan paket yang kamu pilih sudah benar.</p>
+
+    <div class="about-item" style="margin-top:20px">
+      <p><strong>Paket</strong></p>
+      <h3 id="cartPaket">-</h3>
+      <p style="margin-top:10px"><strong>Harga</strong></p>
+      <h3 id="cartHarga">-</h3>
+    </div>
+
+    <a href="checkout.html" class="btn btn-primary btn-full" style="margin-top:20px">
+      Lanjut ke Checkout
+    </a>
+  </div>
+</section>
+
+<script>
+  const data = JSON.parse(localStorage.getItem("cart"));
+  if (!data) {
+    window.location.href = "index.html";
+  } else {
+    document.getElementById("cartPaket").textContent = data.paket;
+    document.getElementById("cartHarga").textContent =
+      "Rp " + data.harga.toLocaleString("id-ID");
+  }
+</script>
+
+</body>
+</html>

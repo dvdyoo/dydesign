@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - dydesign</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="logo">
+      <span class="logo-mark">dy</span>
+      <span class="logo-text">dydesign</span>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container" style="max-width:600px">
+    <h2>Checkout</h2>
+    <p class="section-subtitle">Lengkapi data sebelum pembayaran.</p>
+
+    <form id="checkoutForm" class="contact-form-card" style="margin-top:20px">
+      <div class="field">
+        <label>Nama</label>
+        <input type="text" id="nama" required>
+      </div>
+
+      <div class="field">
+        <label>No WhatsApp</label>
+        <input type="tel" id="nomor" required>
+      </div>
+
+      <div class="field">
+        <label>Platform</label>
+        <select id="platform" required>
+          <option value="">Pilih</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>YouTube</option>
+          <option>Brand / Campaign</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Detail Kebutuhan</label>
+        <textarea id="detail" rows="4"></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-full">
+        Bayar Sekarang
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const cart = JSON.parse(localStorage.getItem("cart"));
+  if (!cart) window.location.href = "index.html";
+
+  document.getElementById("checkoutForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const orderId = "DY-" + Date.now();
+    const orderData = {
+      ...cart,
+      nama: nama.value,
+      nomor: nomor.value,
+      platform: platform.value,
+      detail: detail.value,
+      orderId
+    };
+
+    localStorage.setItem("lastOrder", JSON.stringify(orderData));
+
+    const slug = "dydesign"; // GANTI sesuai slug Pakasir
+    const base = location.href.substring(0, location.href.lastIndexOf("/") + 1);
+
+    const redirect = `${base}thanks.html?order_id=${orderId}&amount=${cart.harga}`;
+
+    const payUrl =
+      `https://app.pakasir.com/pay/${slug}/${cart.harga}` +
+      `?order_id=${orderId}&redirect=${encodeURIComponent(redirect)}`;
+
+    window.location.href = payUrl;
+  });
+</script>
+
+</body>
+</html>
